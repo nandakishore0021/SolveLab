@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="An interactive voice-first whiteboard lesson for students.">
+  <title>SolveLab · Similar Triangles</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%23173e33%27/%3E%3Cpath d=%27M32 12L16 34H36%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="identity"><span class="mark" aria-hidden="true">∠</span> SolveLab</div>
+    <div class="header-actions">
+      <label class="language-label" for="language">Voice language</label>
+      <select id="language" aria-label="Voice language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="auto">English / हिन्दी</option>
+      </select>
+      <button class="text-button" id="restart" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="lesson-heading" aria-labelledby="lesson-title">
+      <p class="eyebrow">Mathematics <span aria-hidden="true">/</span> Geometry</p>
+      <h1 id="lesson-title">Similar triangles</h1>
+      <p>Find out what stays the same when a shape changes size.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="board-column" aria-label="Whiteboard lesson">
+        <nav class="progress" aria-label="Lesson steps">
+          <ol id="steps">
+            <li aria-current="step"><span>1</span> Notice</li>
+            <li><span>2</span> Compare</li>
+            <li><span>3</span> Practice</li>
+          </ol>
+        </nav>
+        <div class="board">
+          <div class="board-heading">
+            <div>
+              <p class="eyebrow">Whiteboard</p>
+              <h2 id="board-title">Spot the relationship</h2>
+            </div>
+            <span id="complete" class="complete" hidden>✓ Lesson complete</span>
+          </div>
+          <svg id="diagram" class="diagram" viewBox="0 0 680 326" role="img" aria-labelledby="diagram-title"></svg>
+          <p id="board-note" class="board-note">Compare the shape and size of both triangles.</p>
+        </div>
+      </section>
+
+      <section class="tutor" aria-label="Voice tutor">
+        <div class="tutor-heading">
+          <div class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div>
+            <h2>Tutor</h2>
+            <p id="voice-status" role="status">Loading speech model…</p>
+          </div>
+          <button class="icon-button" id="mute" aria-pressed="false" aria-label="Mute narration" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" /></svg>
+          </button>
+        </div>
+        <div class="transcript" id="transcript" role="log" aria-label="Conversation"></div>
+        <div class="controls">
+          <p class="status-line" id="turn-status" aria-live="polite">Start the lesson to see the tutor in action.</p>
+          <div class="primary-controls">
+            <button type="button" id="mic" class="mic-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V5Zm-3 6a6 6 0 0 0 12 0m-6 6v4m-3 0h6" /></svg>
+              <span id="mic-label">Speak</span>
+            </button>
+            <button type="button" id="start" class="outline-button">Start lesson</button>
+          </div>
+          <div class="fallbacks">
+            <button class="text-button" id="type-toggle" type="button" aria-expanded="false" aria-controls="type-form">Type instead</button>
+            <button class="text-button" id="sample-toggle" type="button" aria-expanded="false" aria-controls="sample-menu">Try sample audio</button>
+          </div>
+          <form id="type-form" class="type-form" hidden>
+            <label class="sr-only" for="typed">Question or answer</label>
+            <input id="typed" maxlength="280" placeholder="Ask about the board…">
+            <button class="outline-button" type="submit">Send</button>
+          </form>
+          <div id="sample-menu" class="sample-menu" hidden></div>
+        </div>
+      </section>
+    </div>
+    <p class="privacy-note" id="review-status" role="status" hidden></p>
+    <p class="privacy-note">Microphone turns are transcribed by this app’s server and discarded after processing.</p>
+  </main>
+</body>
+</html>
